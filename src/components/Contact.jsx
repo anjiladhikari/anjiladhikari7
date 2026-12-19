@@ -1,10 +1,11 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import Section from './Section';
+import useReveal from '../hooks/useReveal';
 
 const Contact = () => {
-    const formRef = useRef();
+    const [formRef, isFormRevealed] = useReveal();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [status, setStatus] = useState({ type: '', message: '' });
 
@@ -50,7 +51,7 @@ const Contact = () => {
             intro="Interested in collaborating or have a project in mind? Let's discuss how we can work together."
             className="bg-deep pb-10 md:pb-14 lg:pb-16"
             aside={
-                <div className="mt-7 lg:mt-9">
+                <div className="reveal mt-7 [--i:2] lg:mt-9">
                     <h3 className="text-xl leading-tight font-semibold">Contact Information</h3>
                     <div className="mt-4 flex flex-col gap-3.5 md:flex-row md:gap-10 lg:flex-col lg:gap-4">
                         <ContactItem icon={<Mail size={20} />} title="Email" value="anjil.adk@gmail.com" />
@@ -63,7 +64,7 @@ const Contact = () => {
             <form
                 ref={formRef}
                 onSubmit={sendEmail}
-                className="space-y-4 rounded-lg border border-line bg-dark p-4 sm:p-6"
+                className={`reveal space-y-4 rounded-lg border border-line bg-dark p-4 sm:p-6 ${isFormRevealed ? 'is-in' : ''}`}
             >
                 <div className="grid gap-4 sm:grid-cols-2">
                     <div>
@@ -117,7 +118,7 @@ const Contact = () => {
                 </div>
 
                 <div className="pt-1 sm:flex sm:items-center">
-                    <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full shrink-0 sm:w-auto">
+                    <button type="submit" disabled={isSubmitting} className="btn btn-primary group w-full shrink-0 sm:w-auto">
                         {isSubmitting ? (
                             <>
                                 <Loader2 className="animate-spin" size={20} />
@@ -125,7 +126,7 @@ const Contact = () => {
                             </>
                         ) : (
                             <>
-                                <Send size={20} />
+                                <Send size={20} className="transition-transform duration-200 ease-settle motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
                                 Send Message
                             </>
                         )}

@@ -14,6 +14,10 @@ const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [isAtBottom, setIsAtBottom] = useState(false);
+    const [section, setSection] = useState(null);
+    const linksRef = useRef(null);
+    const underlineRef = useRef(null);
+
     useEffect(() => {
         const handleScroll = () => {
             if (window.scrollY > 50) {
@@ -62,7 +66,20 @@ const Navbar = () => {
     const isCurrent = (href) => location.pathname === href;
 
     // On tall screens the page ends before Contact reaches the bar, so the bottom counts as Contact
-    const isContactCurrent = isAtBottom && isCurrent('/');
+    const currentSection = isCurrent('/') ? (isAtBottom ? 'contact' : section) : null;
+
+    // Slides the underline to the current link; from hidden, it fades in on the spot instead
+    useEffect(() => {
+        const observer = new ResizeObserver(() => {
+            const link = linksRef.current.querySelector('.is-active');
+            const underline = underlineRef.current.style;
+            underline.transitionProperty = smooth && underline.opacity === '1' ? 'opacity, transform' : 'opacity';
+            underline.opacity = link ? '1' : '0';
+            if (link) underline.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth})`;
+        });
+        observer.observe(linksRef.current);
+        return () => observer.disconnect();
+    }, [currentSection, location.pathname, smooth]);
 
     return (
         <nav className={`fixed top-0 z-50 w-full border-b bg-dark transition-colors duration-200 ${isScrolled || isOpen ? 'border-line' : 'border-transparent'}`}>
@@ -75,7 +92,7 @@ const Navbar = () => {
                     Anjil Adhikari
                 </RouterLink>
 
-                <div className="-mr-2 hidden md:flex lg:-mr-3.5">
+                <div ref={linksRef} className="relative -mr-2 hidden md:flex lg:-mr-3.5">
                     {navLinks.map((link) => {
                         if (link.external) {
                             if (link.href.startsWith('/')) {
@@ -104,15 +121,17 @@ const Navbar = () => {
                                 smooth={smooth}
                                 duration={500}
                                 offset={NAV_OFFSET}
-                                className={`nav-link ${isContactCurrent && link.to === 'contact' ? 'is-active' : ''}`}
-                                activeClass={isContactCurrent ? 'active' : 'is-active'}
+                                className={`nav-link ${currentSection === link.to ? 'is-active' : ''}`}
                                 spy={true}
+                                onSetActive={setSection}
+                                onSetInactive={(to) => setSection((active) => (active === to ? null : active))}
                                 onClick={() => handleSectionClick(link.to)}
                             >
                                 {link.name}
                             </Link>
                         );
                     })}
+                    <span ref={underlineRef} className="nav-underline" />
                 </div>
 
                 <button

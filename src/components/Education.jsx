@@ -1,5 +1,6 @@
 import React from 'react';
 import { GraduationCap, Award, ExternalLink } from 'lucide-react';
+import Reveal from './Reveal';
 import Section from './Section';
 
 const Education = () => {
@@ -35,43 +36,47 @@ const Education = () => {
 
     return (
         <Section id="education" title="Education & Certifications" className="bg-deep">
-            <h3 className="flex items-center gap-2.5 text-xl leading-tight font-semibold">
+            <Reveal as="h3" className="reveal flex items-center gap-2.5 text-xl leading-tight font-semibold">
                 <GraduationCap size={24} className="shrink-0 text-secondary" />
                 Academic Background
-            </h3>
-            <div className="mt-4 grid gap-3 md:grid-cols-2 md:gap-4">
-                {education.map((edu) => (
-                    <div key={edu.degree} className="rounded-lg bg-raised p-5 md:p-6">
+            </Reveal>
+            <Reveal className="mt-4 grid gap-3 md:grid-cols-2 md:gap-4">
+                {education.map((edu, index) => (
+                    <div
+                        key={edu.degree}
+                        style={{ '--i': index }}
+                        className="reveal rounded-lg bg-raised p-5 transition-colors duration-250 hover:bg-line/75 md:p-6"
+                    >
                         <h4 className="text-[1.375rem] leading-tight font-semibold">{edu.degree}</h4>
                         <p className="mt-2 text-lg leading-snug text-secondary">{edu.institution}</p>
                         <p className="mt-0.5 text-base text-muted">{edu.location}</p>
                     </div>
                 ))}
-            </div>
+            </Reveal>
 
-            <h3 className="mt-10 flex items-center gap-2.5 text-xl leading-tight font-semibold md:mt-14">
+            <Reveal as="h3" className="reveal mt-10 flex items-center gap-2.5 text-xl leading-tight font-semibold md:mt-14">
                 <Award size={24} className="shrink-0 text-secondary" />
                 Certifications & Awards
-            </h3>
-            <ul className="mt-3 divide-y divide-line border-y border-line">
-                {certifications.map((cert) => (
-                    <li key={cert.title}>
+            </Reveal>
+            <Reveal as="ul" className="mt-3 divide-y divide-line border-y border-line">
+                {certifications.map((cert, index) => (
+                    <li key={cert.title} style={{ '--i': index }} className="reveal">
                         {cert.link ? (
                             <a
                                 href={cert.link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex min-h-14 items-center justify-between gap-4 py-3 text-lg leading-snug transition-colors duration-150 hover:text-secondary"
+                                className="group flex min-h-14 items-center justify-between gap-4 py-3 text-lg leading-snug transition-colors duration-200 hover:text-secondary"
                             >
                                 {cert.title}
-                                <ExternalLink size={20} className="shrink-0 text-secondary" />
+                                <ExternalLink size={20} className="shrink-0 text-secondary transition-transform duration-200 ease-settle motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
                             </a>
                         ) : (
                             <span className="flex min-h-14 items-center py-3 text-lg leading-snug">{cert.title}</span>
                         )}
                     </li>
                 ))}
-            </ul>
+            </Reveal>
         </Section>
     );
 };

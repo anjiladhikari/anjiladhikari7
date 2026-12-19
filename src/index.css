@@ -19,6 +19,7 @@
   --color-muted: #b1bdd3;     /* secondary text */
   --color-light: #f8fafc;
   --font-sans: 'Anek Latin', system-ui, sans-serif;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -62,11 +63,18 @@
 
   .btn {
     @apply inline-flex min-h-13 cursor-pointer items-center justify-center gap-2.5 rounded-lg px-6 text-center text-lg leading-none font-semibold;
-    transition: background-color 150ms, border-color 150ms, transform 100ms;
+    transition: background-color 200ms, border-color 200ms, transform 200ms var(--ease-settle);
   }
 
-  .btn:active {
-    transform: translateY(1px);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+    transition-duration: 80ms;
   }
 
   .btn-primary {
@@ -79,7 +87,8 @@
 
   .field {
     @apply block w-full rounded-lg border border-edge/85 bg-deep px-3.5 py-2.5 text-base leading-normal text-light placeholder:text-[#8290ad] hover:border-muted focus:border-secondary;
-    transition: border-color 150ms;
+    outline-color: transparent;
+    transition: border-color 200ms, outline-color 200ms;
   }
 
   .field:focus-visible {
@@ -95,16 +104,22 @@
 
   .nav-link {
     @apply flex h-16 cursor-pointer items-center px-2 text-muted hover:text-light lg:px-3.5;
-    transition: color 150ms, box-shadow 150ms;
+    transition: color 200ms;
   }
 
   .nav-link.is-active {
     @apply text-light;
-    box-shadow: inset 0 -3px var(--color-secondary);
+  }
+
+  /* One underline for the whole bar: 1px wide, then moved and stretched under the current link */
+  .nav-underline {
+    @apply pointer-events-none absolute bottom-0 left-0 h-[3px] w-px origin-left bg-secondary opacity-0;
+    transition: opacity 150ms, transform 250ms var(--ease-settle);
   }
 
   .menu-link {
     @apply flex min-h-13 cursor-pointer items-center border-t border-line text-xl font-medium active:text-secondary;
+    transition: color 150ms;
   }
 
   /* Woven hem, after the Dhaka topi in the About photo. 28x15 cells, scaled in whole pixels. */
@@ -117,6 +132,43 @@
     .weave {
       height: 60px;
       background-size: 112px 60px;
+    }
+  }
+
+  /* Entrances. .reveal waits hidden until it, or a parent, gets .is-in. Hiding is limited to screens
+     that allow motion, so print and reduced motion always show everything. Nothing is left behind
+     once an entrance ends. Tune one with --x, --y, --s (scale), --i (order), --step, --delay, --time. */
+  .entrance {
+    --y: 12px;
+    --step: 50ms;
+  }
+
+  @media (width >= 48rem) {
+    .entrance {
+      --y: 18px;
+      --step: 70ms;
+    }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .entrance .reveal:not(.is-in, .is-in *) {
+      opacity: 0;
+    }
+
+    .entrance .timeline-line {
+      transform: scaleY(0);
+    }
+
+    .entrance .reveal:is(.is-in, .is-in *) {
+      animation: reveal var(--time, 500ms) var(--ease-settle) calc(var(--delay, 0ms) + var(--i, 0) * var(--step)) backwards;
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: var(--x, 0) var(--y);
+      scale: var(--s, 1);
     }
   }
 }
