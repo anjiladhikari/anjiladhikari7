@@ -1,191 +1,166 @@
-import React, { useCallback } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Github, Linkedin, Mail, Twitter, ArrowDown } from 'lucide-react';
+import React, { Suspense, lazy, useCallback, useMemo } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
 import { Link } from 'react-scroll';
-import Particles from "react-tsparticles";
-import { loadSlim } from "tsparticles-slim";
 import profileImg from '../assets/anjil.jpg';
 
+// Decorative, so it loads after the content
+const Particles = lazy(() => import('react-tsparticles'));
+
 const Hero = () => {
+    const reduceMotion = useReducedMotion();
+
     const particlesInit = useCallback(async engine => {
+        const { loadSlim } = await import('tsparticles-slim');
         await loadSlim(engine);
     }, []);
 
+    const particlesOptions = useMemo(() => ({
+        fullScreen: { enable: false },
+        background: {
+            color: {
+                value: "transparent",
+            },
+        },
+        fpsLimit: 60,
+        interactivity: {
+            events: {
+                onClick: {
+                    enable: true,
+                    mode: "push",
+                },
+                onHover: {
+                    enable: true,
+                    mode: "repulse",
+                },
+                resize: true,
+            },
+            modes: {
+                push: {
+                    quantity: 4,
+                },
+                repulse: {
+                    distance: 200,
+                    duration: 0.4,
+                },
+            },
+        },
+        particles: {
+            color: {
+                value: ["#c13b42", "#e4605f"],
+            },
+            links: {
+                color: "#b74044",
+                distance: 150,
+                enable: true,
+                opacity: 0.35,
+                width: 1,
+            },
+            move: {
+                direction: "none",
+                enable: !reduceMotion,
+                outModes: {
+                    default: "bounce",
+                },
+                random: false,
+                speed: 1,
+                straight: false,
+            },
+            number: {
+                density: {
+                    enable: true,
+                    area: 800,
+                },
+                value: 60,
+            },
+            opacity: {
+                value: 0.5,
+            },
+            rotate: {
+                value: 45,
+            },
+            shape: {
+                type: "square",
+            },
+            size: {
+                value: { min: 1, max: 4 },
+            },
+        },
+        detectRetina: true,
+    }), [reduceMotion]);
+
     return (
-        <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
-            <Particles
-                id="tsparticles"
-                init={particlesInit}
-                options={{
-                    background: {
-                        color: {
-                            value: "transparent",
-                        },
-                    },
-                    fpsLimit: 120,
-                    interactivity: {
-                        events: {
-                            onClick: {
-                                enable: true,
-                                mode: "push",
-                            },
-                            onHover: {
-                                enable: true,
-                                mode: "repulse",
-                            },
-                            resize: true,
-                        },
-                        modes: {
-                            push: {
-                                quantity: 4,
-                            },
-                            repulse: {
-                                distance: 200,
-                                duration: 0.4,
-                            },
-                        },
-                    },
-                    particles: {
-                        color: {
-                            value: "#2563eb",
-                        },
-                        links: {
-                            color: "#2563eb",
-                            distance: 150,
-                            enable: true,
-                            opacity: 0.5,
-                            width: 1,
-                        },
-                        move: {
-                            direction: "none",
-                            enable: true,
-                            outModes: {
-                                default: "bounce",
-                            },
-                            random: false,
-                            speed: 2,
-                            straight: false,
-                        },
-                        number: {
-                            density: {
-                                enable: true,
-                                area: 800,
-                            },
-                            value: 80,
-                        },
-                        opacity: {
-                            value: 0.5,
-                        },
-                        shape: {
-                            type: "circle",
-                        },
-                        size: {
-                            value: { min: 1, max: 5 },
-                        },
-                    },
-                    detectRetina: true,
-                }}
-                className="absolute inset-0 z-0"
-            />
+        <section id="home" className="relative overflow-hidden pt-16">
+            <Suspense fallback={null}>
+                <Particles
+                    id="tsparticles"
+                    init={particlesInit}
+                    options={particlesOptions}
+                    className="absolute inset-0 z-0"
+                />
+            </Suspense>
 
-            {/* Background decoration */}
-            <div className="absolute top-20 right-20 w-72 h-72 bg-primary/20 rounded-full blur-[100px] animate-pulse" />
-            <div className="absolute bottom-20 left-20 w-72 h-72 bg-secondary/20 rounded-full blur-[100px] animate-pulse delay-1000" />
+            <div className="wrap relative z-10 pt-6 pb-9 md:flex md:min-h-[34rem] md:flex-row-reverse md:items-center md:justify-between md:gap-10 md:py-16 lg:min-h-[40rem] lg:gap-16">
+                <div className="size-40 shrink-0 rounded-full bg-gradient-to-r from-primary to-secondary p-1 md:size-60 lg:size-80">
+                    <img
+                        src={profileImg}
+                        alt="Anjil Adhikari"
+                        width="288"
+                        height="288"
+                        className="size-full rounded-full object-cover"
+                    />
+                </div>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center relative z-10">
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.5 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-8 relative"
-                >
-                    <motion.div
-                        whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(37, 99, 235, 0.5)" }}
-                        className="w-40 h-40 md:w-56 md:h-56 rounded-full p-1 bg-gradient-to-r from-primary to-secondary cursor-pointer"
-                    >
-                        <div className="w-full h-full rounded-full overflow-hidden bg-[var(--bg-color)]">
-                            <img
-                                src={profileImg}
-                                alt="Anjil Adhikari"
-                                className="w-full h-full object-cover"
-                            />
-                        </div>
-                    </motion.div>
-                </motion.div>
-
-                <motion.h1
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                    className="text-5xl md:text-7xl font-bold mb-4"
-                >
-                    <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                <div className="mt-5 md:mt-0">
+                    <h1 className="text-[clamp(3.5rem,20.2vw,5.5rem)] leading-[0.95] font-bold tracking-[-0.015em] whitespace-nowrap [font-stretch:78%] md:text-[clamp(4.5rem,11vw,10rem)]">
                         Anjil Adhikari
-                    </span>
-                </motion.h1>
+                    </h1>
 
-                <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 }}
-                    className="text-xl md:text-2xl text-[var(--text-color)]/80 mb-8 font-light"
-                >
-                    AI/ML Engineer & Data Scientist
-                </motion.h2>
+                    <h2 className="mt-2 text-[1.4rem] leading-tight font-medium text-secondary md:text-[1.75rem]">
+                        AI/ML Engineer & Data Scientist
+                    </h2>
 
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 }}
-                    className="max-w-2xl text-[var(--text-color)]/70 mb-10 text-lg leading-relaxed"
-                >
-                    Highly driven AI/ML engineer with experience in machine learning, NLP,
-                    computer vision, and Generative AI. Passionate about building scalable AI 
-                    solutions and intelligent agents.
-                </motion.p>
+                    <p className="mt-4 max-w-xl text-lg leading-normal text-muted md:mt-5 md:text-xl md:leading-normal">
+                        Highly driven AI/ML engineer with experience in machine learning, NLP,
+                        computer vision, and Generative AI. Passionate about building scalable AI 
+                        solutions and intelligent agents.
+                    </p>
 
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 }}
-                    className="flex space-x-6 mb-12"
-                >
-                    <SocialLink href="https://github.com/anjiladhikari" icon={<Github />} />
-                    <SocialLink href="https://www.linkedin.com/in/anjil7/" icon={<Linkedin />} />
-                    <SocialLink href="https://twitter.com/anjiladhikari07" icon={<Twitter />} />
-                    <SocialLink href="mailto:anjil.adk@gmail.com" icon={<Mail />} />
-                </motion.div>
-
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6 }}
-                    className="flex gap-4"
-                >
-                    <Link to="experience" smooth={true} duration={500} offset={-70}>
-                        <button className="px-8 py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-primary/25">
+                    <div className="mt-6 grid grid-cols-2 gap-3 sm:flex md:mt-8">
+                        <Link
+                            href="#/"
+                            to="experience"
+                            smooth={!reduceMotion}
+                            duration={500}
+                            offset={-64}
+                            className="btn btn-primary max-sm:px-2"
+                        >
                             View My Work
-                        </button>
-                    </Link>
-                    <a href="/cv.pdf" download>
-                        <button className="px-8 py-3 rounded-lg border border-[var(--border-color)] hover:border-primary text-[var(--text-color)] font-semibold transition-colors bg-[var(--card-bg)] hover:bg-[var(--card-bg)]/80">
+                        </Link>
+                        <a href="/cv.pdf" download className="btn btn-quiet max-sm:px-2">
                             Download CV
-                        </button>
-                    </a>
-                </motion.div>
+                        </a>
+                    </div>
 
-        
+                    <div className="mt-4 -ml-3 flex gap-2">
+                        <SocialLink href="https://github.com/anjiladhikari" label="GitHub" icon={<Github />} />
+                        <SocialLink href="https://www.linkedin.com/in/anjil7/" label="LinkedIn" icon={<Linkedin />} />
+                        <SocialLink href="https://twitter.com/anjiladhikari07" label="Twitter" icon={<Twitter />} />
+                        <SocialLink href="mailto:anjil.adk@gmail.com" label="Email" icon={<Mail />} />
+                    </div>
+                </div>
             </div>
         </section>
     );
 };
 
-const SocialLink = ({ href, icon }) => (
+const SocialLink = ({ href, label, icon }) => (
     <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="p-3 rounded-full bg-[var(--card-bg)] hover:bg-primary/10 hover:text-primary transition-all duration-300 border border-[var(--border-color)] hover:border-primary/50 text-[var(--text-color)]"
+        aria-label={label}
+        className="flex size-12 items-center justify-center rounded-lg text-light transition-colors duration-150 hover:bg-raised hover:text-secondary"
     >
         {icon}
     </a>

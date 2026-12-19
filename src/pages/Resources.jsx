@@ -1,43 +1,43 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Code, Database, Brain, Palette } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Code, Database, Brain, Palette, ExternalLink } from 'lucide-react';
 
-const ResourceSection = ({ title, icon: Icon, resources, delay }) => {
+const ResourceSection = ({ category }) => {
+    const Icon = category.icon;
+
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay }}
-            viewport={{ once: true }}
-            className="mb-16"
-        >
-            <div className="flex items-center mb-6">
-                <div className="p-3 rounded-lg bg-primary/10 text-primary mr-4">
-                    <Icon size={24} />
-                </div>
-                <h2 className="text-3xl font-bold text-[var(--text-color)]">{title}</h2>
-            </div>
+        <section className="border-t border-line py-9 md:py-12 lg:grid lg:grid-cols-12 lg:gap-12">
+            <h2 className="flex items-start gap-3 text-[1.625rem] leading-tight font-semibold lg:col-span-4 lg:pt-3">
+                <Icon size={26} className="mt-0.5 shrink-0 text-secondary" />
+                {category.title}
+            </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {resources.map((resource, index) => (
-                    <motion.a
-                        key={index}
+            <div className="mt-3 divide-y divide-line lg:col-span-8 lg:mt-0">
+                {category.resources.map((resource) => (
+                    <a
+                        key={resource.name}
                         href={resource.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        whileHover={{ y: -5, scale: 1.02 }}
-                        className="block p-6 rounded-xl bg-[var(--card-bg)] border border-white/10 hover:border-primary/50 transition-all shadow-lg hover:shadow-primary/20 backdrop-blur-sm group"
+                        className="group flex items-center justify-between gap-4 py-4"
                     >
-                        <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{resource.name}</h3>
-                        <p className="text-gray-400 text-sm">{resource.description}</p>
-                    </motion.a>
+                        <div className="md:grid md:flex-1 md:grid-cols-[14rem_1fr] md:items-baseline md:gap-6">
+                            <h3 className="text-xl leading-snug font-semibold transition-colors duration-150 group-hover:text-secondary">{resource.name}</h3>
+                            <p className="leading-snug text-muted">{resource.description}</p>
+                        </div>
+                        <ExternalLink size={20} className="shrink-0 text-secondary" />
+                    </a>
                 ))}
             </div>
-        </motion.div>
+        </section>
     );
 };
 
 const Resources = () => {
+    // Arriving from part-way down the homepage should still open at the top
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
+
     const resourceCategories = [
         {
             title: "Python Development",
@@ -87,33 +87,20 @@ const Resources = () => {
     ];
 
     return (
-        <div className="pt-24 min-h-screen bg-[var(--bg-color)]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
-                    className="text-center mb-16"
-                >
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6 text-white">
-                        Curated Resources
-                    </h1>
-                    <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-                        A collection of tools, libraries, and learning materials that I use and recommend.
-                    </p>
-                </motion.div>
+        <main className="wrap min-h-screen pt-28 pb-8 md:pt-36 md:pb-12">
+            <header className="mb-10 md:mb-16">
+                <h1 className="title md:text-7xl">
+                    Curated Resources
+                </h1>
+                <p className="mt-4 max-w-xl text-xl leading-snug text-muted">
+                    A collection of tools, libraries, and learning materials that I use and recommend.
+                </p>
+            </header>
 
-                {resourceCategories.map((category, index) => (
-                    <ResourceSection
-                        key={index}
-                        title={category.title}
-                        icon={category.icon}
-                        resources={category.resources}
-                        delay={index * 0.1}
-                    />
-                ))}
-            </div>
-        </div>
+            {resourceCategories.map((category) => (
+                <ResourceSection key={category.title} category={category} />
+            ))}
+        </main>
     );
 };
 

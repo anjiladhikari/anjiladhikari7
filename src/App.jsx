@@ -8,17 +8,16 @@ import VisitorCounter from './components/VisitorCounter';
 function App() {
   return (
     <Router>
-      <div className="bg-[var(--bg-color)] min-h-screen text-[var(--text-color)] selection:bg-primary selection:text-white transition-colors duration-300">
+      <div className="min-h-screen bg-dark text-light selection:bg-primary selection:text-white">
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/resource" element={<Resources />} />
+          <Route path="/resource" element={<><Resources /><div className="weave" aria-hidden="true" /></>} />
         </Routes>
 
-        <footer className="py-8 bg-dark/80 backdrop-blur-sm border-t border-white/5">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-center text-gray-500 text-sm">
+        <footer className="bg-deep">
+          <div className="wrap flex flex-col gap-2 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-base text-muted sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} Anjil Adhikari. All rights reserved.</p>
-            <div className="hidden md:block w-px h-4 bg-gray-700"></div>
             <VisitorCounter />
           </div>
         </footer>

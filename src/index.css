@@ -1,34 +1,117 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('./assets/fonts/anek-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
 @theme {
-  --color-primary: #2563eb;
-  --color-secondary: #06b6d4;
-  --color-dark: #0f172a;
+  --color-primary: #2563eb;   /* fills only: too dark for text on navy */
+  --color-secondary: #06b6d4; /* links, icons, active states */
+  --color-dark: #0f172a;      /* page */
+  --color-deep: #0b1222;      /* recessed sections and inputs */
+  --color-raised: #1c2844;    /* tags and panels */
+  --color-line: #2b3957;      /* dividers */
+  --color-edge: #62739a;      /* control borders, 3:1 against navy */
+  --color-muted: #b1bdd3;     /* secondary text */
   --color-light: #f8fafc;
-  --font-sans: 'Inter', sans-serif;
-}
-
-:root {
-  --bg-color: #f8fafc;
-  --text-color: #0f172a;
-  --card-bg: rgba(0, 0, 0, 0.05);
-  --border-color: rgba(0, 0, 0, 0.1);
-}
-
-.dark {
-  --bg-color: #0f172a;
-  --text-color: #f8fafc;
-  --card-bg: rgba(255, 255, 255, 0.05);
-  --border-color: rgba(255, 255, 255, 0.1);
+  --font-sans: 'Anek Latin', system-ui, sans-serif;
 }
 
 @layer base {
+  /* Keeps focused fields clear of the fixed nav */
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
   }
 
   body {
-    @apply bg-[var(--bg-color)] text-[var(--text-color)] font-sans antialiased transition-colors duration-300;
+    @apply bg-dark text-light font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .title {
+    font-size: clamp(2.25rem, 9vw, 3.25rem);
+    font-weight: 700;
+    font-stretch: 80%;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .btn {
+    @apply inline-flex min-h-13 cursor-pointer items-center justify-center gap-2.5 rounded-lg px-6 text-center text-lg leading-none font-semibold;
+    transition: background-color 150ms, border-color 150ms, transform 100ms;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-quiet {
+    @apply border border-edge bg-dark text-light hover:border-light hover:bg-raised;
+  }
+
+  .field {
+    @apply block w-full rounded-lg border border-edge bg-deep px-4 py-3 text-lg leading-normal text-light placeholder:text-[#8b99b6] hover:border-muted focus:border-secondary;
+    transition: border-color 150ms;
+  }
+
+  .field:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 0;
+  }
+
+  .nav-link {
+    @apply flex h-16 cursor-pointer items-center px-2 text-muted hover:text-light lg:px-3.5;
+    transition: color 150ms, box-shadow 150ms;
+  }
+
+  .nav-link.is-active {
+    @apply text-light;
+    box-shadow: inset 0 -3px var(--color-secondary);
+  }
+
+  .menu-link {
+    @apply flex min-h-13 cursor-pointer items-center border-t border-line text-xl font-medium active:text-secondary;
+  }
+
+  /* Woven hem, after the Dhaka topi in the About photo. 28x15 cells, scaled in whole pixels. */
+  .weave {
+    height: 45px;
+    background: url('./assets/weave.svg') 0 0 / 84px 45px repeat-x;
+  }
+
+  @media (width >= 48rem) {
+    .weave {
+      height: 60px;
+      background-size: 112px 60px;
+    }
   }
 }
 
@@ -38,7 +121,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-[var(--bg-color)];
+  @apply bg-dark;
 }
 
 ::-webkit-scrollbar-thumb {

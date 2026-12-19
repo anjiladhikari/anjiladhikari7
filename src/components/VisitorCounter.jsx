@@ -52,15 +52,15 @@ const VisitorCounter = () => {
     }, []);
 
     if (loading) return (
-        <div className="flex items-center justify-center space-x-2 text-gray-500 text-xs">
-            <Eye size={14} />
+        <div className="flex items-center gap-2">
+            <Eye size={18} />
             <span>Views</span>
         </div>
     );
 
     return (
-        <div className="flex items-center justify-center space-x-2 text-gray-500 text-xs">
-            <Eye size={14} />
+        <div className="flex items-center gap-2">
+            <Eye size={18} />
             <span>{count !== null ? `${count.toLocaleString()} Views` : 'Views'}</span>
         </div>
     );
