@@ -13,6 +13,7 @@ const Navbar = () => {
     const smooth = !useReducedMotion();
     const [isOpen, setIsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isAtBottom, setIsAtBottom] = useState(false);
     useEffect(() => {
         const handleScroll = () => {
             if (window.scrollY > 50) {
@@ -20,6 +21,7 @@ const Navbar = () => {
             } else {
                 setIsScrolled(false);
             }
+            setIsAtBottom(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2);
         };
 
         window.addEventListener('scroll', handleScroll);
@@ -58,6 +60,9 @@ const Navbar = () => {
     ];
 
     const isCurrent = (href) => location.pathname === href;
+
+    // On tall screens the page ends before Contact reaches the bar, so the bottom counts as Contact
+    const isContactCurrent = isAtBottom && isCurrent('/');
 
     return (
         <nav className={`fixed top-0 z-50 w-full border-b bg-dark transition-colors duration-200 ${isScrolled || isOpen ? 'border-line' : 'border-transparent'}`}>
@@ -99,8 +104,8 @@ const Navbar = () => {
                                 smooth={smooth}
                                 duration={500}
                                 offset={NAV_OFFSET}
-                                className="nav-link"
-                                activeClass="is-active"
+                                className={`nav-link ${isContactCurrent && link.to === 'contact' ? 'is-active' : ''}`}
+                                activeClass={isContactCurrent ? 'active' : 'is-active'}
                                 spy={true}
                                 onClick={() => handleSectionClick(link.to)}
                             >

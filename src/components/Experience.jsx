@@ -37,7 +37,7 @@ const Experience = () => {
             company: "Fusemachine",
             location: "New York, USA (Remote)",
             period: "March 2022 - Sep 2023",
-            description: "Built OCR systems and LLM pipelines, leading a team of 6 engineers."
+            description: "Built OCR systems and LLM pipelines"
         },
         {
             title: "Content Creator",

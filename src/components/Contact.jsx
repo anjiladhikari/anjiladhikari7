@@ -48,15 +48,14 @@ const Contact = () => {
             id="contact"
             title="Get In Touch"
             intro="Interested in collaborating or have a project in mind? Let's discuss how we can work together."
-            introClass="text-white"
-            className="bg-primary"
+            className="bg-deep pb-10 md:pb-14 lg:pb-16"
             aside={
-                <div className="mt-8 lg:mt-12">
-                    <h3 className="text-xl font-semibold">Contact Information</h3>
-                    <div className="mt-4 space-y-4">
-                        <ContactItem icon={<Mail />} title="Email" value="anjil.adk@gmail.com" />
-                        <ContactItem icon={<Phone />} title="Phone" value="+61XXXXXXXX" />
-                        <ContactItem icon={<MapPin />} title="Location" value="Geelong, Victoria, Australia" />
+                <div className="mt-7 lg:mt-9">
+                    <h3 className="text-xl leading-tight font-semibold">Contact Information</h3>
+                    <div className="mt-4 flex flex-col gap-3.5 md:flex-row md:gap-10 lg:flex-col lg:gap-4">
+                        <ContactItem icon={<Mail size={20} />} title="Email" value="anjil.adk@gmail.com" />
+                        <ContactItem icon={<Phone size={20} />} title="Phone" value="+61XXXXXXXX" />
+                        <ContactItem icon={<MapPin size={20} />} title="Location" value="Geelong, Victoria, Australia" />
                     </div>
                 </div>
             }
@@ -64,11 +63,11 @@ const Contact = () => {
             <form
                 ref={formRef}
                 onSubmit={sendEmail}
-                className="-mx-2 space-y-5 rounded-xl bg-dark p-5 sm:mx-0 md:p-8"
+                className="space-y-4 rounded-lg border border-line bg-dark p-4 sm:p-6"
             >
-                <div className="grid gap-5 md:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                        <label htmlFor="contact-name" className="mb-1.5 block font-medium">Name</label>
+                        <label htmlFor="contact-name" className="mb-1.5 block text-base leading-snug font-medium">Name</label>
                         <input
                             id="contact-name"
                             type="text"
@@ -80,7 +79,7 @@ const Contact = () => {
                         />
                     </div>
                     <div>
-                        <label htmlFor="contact-email" className="mb-1.5 block font-medium">Email</label>
+                        <label htmlFor="contact-email" className="mb-1.5 block text-base leading-snug font-medium">Email</label>
                         <input
                             id="contact-email"
                             type="email"
@@ -94,7 +93,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                    <label htmlFor="contact-subject" className="mb-1.5 block font-medium">Subject</label>
+                    <label htmlFor="contact-subject" className="mb-1.5 block text-base leading-snug font-medium">Subject</label>
                     <input
                         id="contact-subject"
                         type="text"
@@ -106,7 +105,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                    <label htmlFor="contact-message" className="mb-1.5 block font-medium">Message</label>
+                    <label htmlFor="contact-message" className="mb-1.5 block text-base leading-snug font-medium">Message</label>
                     <textarea
                         id="contact-message"
                         name="message" // Required for EmailJS
@@ -117,38 +116,40 @@ const Contact = () => {
                     />
                 </div>
 
-                <div role="status">
-                    {status.message && (
-                        <p className={`rounded-lg border px-4 py-3 font-medium ${status.type === 'success' ? 'border-green-400 text-green-400' : 'border-red-400 text-red-400'}`}>
-                            {status.message}
-                        </p>
-                    )}
-                </div>
+                <div className="pt-1 sm:flex sm:items-center">
+                    <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full shrink-0 sm:w-auto">
+                        {isSubmitting ? (
+                            <>
+                                <Loader2 className="animate-spin" size={20} />
+                                Sending...
+                            </>
+                        ) : (
+                            <>
+                                <Send size={20} />
+                                Send Message
+                            </>
+                        )}
+                    </button>
 
-                <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full">
-                    {isSubmitting ? (
-                        <>
-                            <Loader2 className="animate-spin" size={20} />
-                            Sending...
-                        </>
-                    ) : (
-                        <>
-                            <Send size={20} />
-                            Send Message
-                        </>
-                    )}
-                </button>
+                    <div role="status">
+                        {status.message && (
+                            <p className={`mt-3 leading-snug font-medium sm:mt-0 sm:ml-5 ${status.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
+                                {status.message}
+                            </p>
+                        )}
+                    </div>
+                </div>
             </form>
         </Section>
     );
 };
 
 const ContactItem = ({ icon, title, value }) => (
-    <div className="flex items-center gap-4">
-        <span className="shrink-0">{icon}</span>
+    <div className="flex items-center gap-3.5">
+        <span className="shrink-0 text-secondary">{icon}</span>
         <div>
-            <h4 className="text-base leading-tight">{title}</h4>
-            <p className="text-lg leading-tight font-semibold">{value}</p>
+            <h4 className="text-[0.9375rem] leading-tight text-muted">{title}</h4>
+            <p className="mt-0.5 leading-tight font-medium">{value}</p>
         </div>
     </div>
 );

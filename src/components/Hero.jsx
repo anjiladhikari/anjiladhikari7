@@ -16,13 +16,12 @@ const Hero = () => {
     }, []);
 
     const particlesOptions = useMemo(() => ({
-        fullScreen: { enable: false },
         background: {
             color: {
                 value: "transparent",
             },
         },
-        fpsLimit: 60,
+        fpsLimit: 120,
         interactivity: {
             events: {
                 onClick: {
@@ -47,13 +46,13 @@ const Hero = () => {
         },
         particles: {
             color: {
-                value: ["#c13b42", "#e4605f"],
+                value: ["#dc3e45", "#f76565"],
             },
             links: {
-                color: "#b74044",
+                color: "#d54046",
                 distance: 150,
                 enable: true,
-                opacity: 0.35,
+                opacity: 0.4,
                 width: 1,
             },
             move: {
@@ -63,7 +62,7 @@ const Hero = () => {
                     default: "bounce",
                 },
                 random: false,
-                speed: 1,
+                speed: 2.5,
                 straight: false,
             },
             number: {
@@ -71,16 +70,13 @@ const Hero = () => {
                     enable: true,
                     area: 800,
                 },
-                value: 60,
+                value: 100,
             },
             opacity: {
                 value: 0.5,
             },
-            rotate: {
-                value: 45,
-            },
             shape: {
-                type: "square",
+                type: "circle",
             },
             size: {
                 value: { min: 1, max: 4 },
