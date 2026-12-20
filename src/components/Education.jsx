@@ -8,7 +8,7 @@ const Education = () => {
         {
             degree: "Master of Applied Artificial Intelligence",
             institution: "Deakin University",
-            location: "Wurns Pond, Geelong, Victoria",
+            location: "Waurn Ponds, Geelong, Victoria",
             year: "2024  - 2025"
         },
         {
