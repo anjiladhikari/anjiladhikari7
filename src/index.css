@@ -122,18 +122,6 @@
     transition: color 150ms;
   }
 
-  /* Softens the white studio background of the hero photo, which is blended over this with "darken":
-     only pixels lighter than this layer change. The white shapes sit behind the face, ears and neck,
-     so skin stays exactly as photographed. Positions are tuned to anjil.jpg. */
-  .portrait {
-    isolation: isolate;
-    background:
-      radial-gradient(22% 29% at 50% 42%, #fff 80%, transparent),
-      radial-gradient(26.5% 13% at 50.5% 49.5%, #fff 94%, transparent),
-      radial-gradient(22% 11.5% at 52% 84.5%, #fff 75%, transparent),
-      radial-gradient(closest-side, #c5d0e3 45%, #94a5c4);
-  }
-
   /* Woven hem, after the Dhaka topi in the About photo. 28x15 cells, scaled in whole pixels. */
   .weave {
     height: 45px;
