@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useCallback, useMemo } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
 import { Link } from 'react-scroll';
-import profileImg from '../assets/anjil.jpg';
+import profileImg from '../assets/anjil-hero.jpg';
 
 // Decorative, so it loads after the content
 const Particles = lazy(() => import('react-tsparticles'));
@@ -98,13 +98,13 @@ const Hero = () => {
 
             <div className="wrap is-in relative z-10 pt-6 pb-9 md:flex md:min-h-[34rem] md:flex-row-reverse md:items-center md:justify-between md:gap-10 md:py-16 lg:min-h-[40rem] lg:gap-16">
                 <div className="reveal size-40 shrink-0 rounded-full bg-gradient-to-r from-primary to-secondary p-1 [--i:2] [--s:0.96] [--time:600ms] [--y:0px] md:size-60 lg:size-80">
-                    <div className="portrait size-full overflow-hidden rounded-full">
+                    <div className="size-full overflow-hidden rounded-full">
                         <img
                             src={profileImg}
                             alt="Anjil Adhikari"
                             width="288"
                             height="288"
-                            className="size-full object-cover mix-blend-darken"
+                            className="size-full object-cover"
                         />
                     </div>
                 </div>
