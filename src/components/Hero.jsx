@@ -98,13 +98,15 @@ const Hero = () => {
 
             <div className="wrap is-in relative z-10 pt-6 pb-9 md:flex md:min-h-[34rem] md:flex-row-reverse md:items-center md:justify-between md:gap-10 md:py-16 lg:min-h-[40rem] lg:gap-16">
                 <div className="reveal size-40 shrink-0 rounded-full bg-gradient-to-r from-primary to-secondary p-1 [--i:2] [--s:0.96] [--time:600ms] [--y:0px] md:size-60 lg:size-80">
-                    <img
-                        src={profileImg}
-                        alt="Anjil Adhikari"
-                        width="288"
-                        height="288"
-                        className="size-full rounded-full object-cover"
-                    />
+                    <div className="portrait size-full overflow-hidden rounded-full">
+                        <img
+                            src={profileImg}
+                            alt="Anjil Adhikari"
+                            width="288"
+                            height="288"
+                            className="size-full object-cover mix-blend-darken"
+                        />
+                    </div>
                 </div>
 
                 <div className="mt-5 md:mt-0">
@@ -122,7 +124,7 @@ const Hero = () => {
                         solutions and intelligent agents.
                     </p>
 
-                    <div className="reveal mt-6 grid grid-cols-2 gap-3 [--i:3] sm:flex md:mt-8">
+                    <div className="reveal mt-6 grid grid-cols-[minmax(max-content,1fr)_1fr] gap-3 [--i:3] sm:flex md:mt-8">
                         <Link
                             href="#/"
                             to="experience"
@@ -131,7 +133,7 @@ const Hero = () => {
                             offset={-64}
                             className="btn btn-primary max-sm:px-2"
                         >
-                            View My Work
+                            View Experience
                         </Link>
                         <a href="/cv.pdf" download className="btn btn-quiet max-sm:px-2">
                             Download CV

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
+import { Mail, MapPin, Send, Loader2 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import Section from './Section';
 import useReveal from '../hooks/useReveal';
@@ -53,9 +53,8 @@ const Contact = () => {
             aside={
                 <div className="reveal mt-7 [--i:2] lg:mt-9">
                     <h3 className="text-xl leading-tight font-semibold">Contact Information</h3>
-                    <div className="mt-4 flex flex-col gap-3.5 md:flex-row md:gap-10 lg:flex-col lg:gap-4">
+                    <div className="mt-4 flex flex-col gap-4 md:flex-row md:gap-12 lg:flex-col lg:gap-5">
                         <ContactItem icon={<Mail size={20} />} title="Email" value="anjil.adk@gmail.com" />
-                        <ContactItem icon={<Phone size={20} />} title="Phone" value="+61XXXXXXXX" />
                         <ContactItem icon={<MapPin size={20} />} title="Location" value="Geelong, Victoria, Australia" />
                     </div>
                 </div>
