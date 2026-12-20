@@ -40,6 +40,7 @@ jobs:
           VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
+          VITE_VISITOR_COUNTER_URL: ${{ vars.VITE_VISITOR_COUNTER_URL }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
