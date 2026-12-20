@@ -25,7 +25,7 @@
 
 ## About
 
-Personal portfolio of **Anjil Adhikari**, an AI/ML engineer with experience in machine learning, NLP, computer vision, and Generative AI. Built with React and Vite, live at [anjiladhikari.com.np](https://anjiladhikari.com.np/).
+Personal portfolio of **Anjil Adhikari**, an AI/ML engineer with experience in machine learning, NLP, computer vision, and Generative AI. [anjiladhikari.com.np](https://anjiladhikari.com.np/).
 
 ---
 
@@ -44,46 +44,6 @@ Personal portfolio of **Anjil Adhikari**, an AI/ML engineer with experience in m
 
 ---
 
-
-
----
-
-## Project Structure
-
-```
-src/
-├── assets/           # Images and media
-├── components/
-│   ├── Hero.jsx
-│   ├── About.jsx
-│   ├── Experience.jsx
-│   ├── Education.jsx
-│   ├── Skills.jsx
-│   ├── Volunteer.jsx
-│   ├── Contact.jsx
-│   ├── Navbar.jsx
-│   └── VisitorCounter.jsx
-├── pages/
-│   ├── Home.jsx
-│   └── Resources.jsx
-├── App.jsx
-├── main.jsx
-└── index.css
-```
-
----
-
-## Features
-
-- Interactive particle background (click and hover effects)
-- Smooth scroll navigation
-- Contact form via EmailJS
-- Live visitor counter
-- CV download
-- Resources page with curated AI/ML links
-- Fully responsive
-
----
 
 ## Deployment
 
